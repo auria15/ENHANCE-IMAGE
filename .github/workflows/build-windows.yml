@@ -1,0 +1,35 @@
+
+name: Build ENHANCE IMAGE Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Libraries
+        run: |
+          python -m pip install --upgrade pip
+          pip install PySide6 opencv-python Pillow numpy pyinstaller
+
+      - name: Build EXE
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name "ENHANCE IMAGE" main.py
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENHANCE-IMAGE-Windows
+          path: dist/ENHANCE IMAGE.exe
